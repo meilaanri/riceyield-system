@@ -1,4 +1,4 @@
-
+from fastapi.responses import FileResponse
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from catboost import CatBoostRegressor, Pool
@@ -120,9 +120,10 @@ def predict(data: PredictionInput):
         )
 
 
-@app.get("/health")
-def health():
-    return {
-        "status": "healthy",
-        "model_loaded": True
-    }
+@app.get("/")
+def home():
+    project_dir = os.path.dirname(BASE_DIR)
+
+    return FileResponse(
+        os.path.join(project_dir, "frontend", "index.html")
+    )
