@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RiceYield — Prediksi Produktivitas Padi</title>
+
+<style>
+:root {
+    --green: #16834c;
+    --dark: #173d2c;
+    --pale: #eaf5ed;
+    --bg: #f5f8f5;
+    --text: #24352b;
+    --muted: #839087;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Inter, "Segoe UI", sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: var(--white);
+    padding: 28px 18px;
+    border-right: 1px solid #e8eee9;
+    position: fixed;
+    inset: 0 auto 0 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 35px;
+}
+
+.logo {
+    background: var(--green);
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.brand h2 {
+    font-size: 19px;
+}
+
+.brand small {
+    color: var(--muted);    font-size: 11px;
+}
+
+.nav-title {
+    font-size: 10px;
+    color: var(--muted);
+    padding: 12px;
+    letter-spacing: 1.3px;
+}
+
+.nav-item {
+    display: block;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 10px;
+    color: #64736a;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.nav-item.active,
+.nav-item:hover {
+    background: var(--pale);
+    color: var(--green);
+    font-weight: 600;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 35px;
+    width: calc(100% - 245px);
+    max-width: 1500px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.status {
+    background: var(--pale);
+    color: var(--green);
+    border-radius: 30px;
+    padding: 9px 15px;
+    font-size: 12px;
+}
+
+.cards {
+    display: grid;    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 17px;
+    padding: 23px;
+    border: 1px solid #eaf0eb;
+}
+
+.card-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.card-value {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 13px;
+}
+
+.card-desc {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #eaf0eb;
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 22px;
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.panel-desc {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e0e8e1;
+    border-radius: 10px;
+    background: white;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--green);
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.submit {
+    width: 100%;
+    background: var(--green);
+    color: white;
+    border: 0;
+    padding: 15px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+.submit:hover {
+    background: var(--dark);
+}
+
+.submit:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.result {
+    display: none;
+}
+
+.result-box {
+    background: var(--pale);
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.result-number {
+    color: var(--green);
+    font-size: 43px;
+    font-weight: 750;
+    margin-top: 12px;
+}
+
+.result-unit {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.factor {
+    margin-top: 21px;
+}
+
+.factor-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.bar-track {
+    height: 9px;
+    background: #edf1ed;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.positive {
+    background: #239d64;
+}
+
+.negative {
+    background: #df805e;
+}
+
+.explanation {
+    margin-top: 22px;
+    padding: 17px;
+    background: #f6f8f6;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.error {
+    display: none;
+    padding: 13px;
+    color: #a33c30;
+    background: #fff0ed;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+footer {
+    padding: 20px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media(max-width: 900px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        padding: 0 7px 30px;
+    }
+
+    .brand-text, .nav-title, .nav-label {
+        display: none;
+    }
+
+    .nav-item {
+        text-align: center;
+        font-size: 19px;
+    }
+
+    .main {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+        padding: 22px;
+    }
+}
+
+@media(max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        padding: 17px;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+
+    .status {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="logo">🌾</div>
+        <div class="brand-text">
+            <h2>RiceYield</h2>
+            <small>Smart Agriculture</small>
+        </div>
+    </div>
+
+    <div class="nav-title">MENU UTAMA</div>
+    <a href="#dashboard" class="nav-item active">▦ <span class="nav-label">Dashboard</span></a>
+    <a href="#prediction" class="nav-item">🌱 <span class="nav-label">Prediksi</span></a>
+    <a href="#result" class="nav-item">◈ <span class="nav-label">Hasil & Analisis</span></a>
+    <a href="#about" class="nav-item">ⓘ <span class="nav-label">Tentang Sistem</span></a>
+</aside>
+
+<main class=
