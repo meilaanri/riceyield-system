@@ -4,676 +4,234 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RiceYield — Prediksi Produktivitas Padi</title>
-
 <style>
-:root {
-    --green: #16834c;
-    --dark: #173d2c;
-    --pale: #eaf5ed;
-    --bg: #f5f8f5;
-    --text: #24352b;
-    --muted: #839087;
-    --white: #ffffff;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Inter, "Segoe UI", sans-serif;
-}
-
-body {
-    background: var(--bg);
-    color: var(--text);
-}
-
-.layout {
-    display: flex;
-    min-height: 100vh;
-}
-
-.sidebar {
-    width: 245px;
-    background: var(--white);
-    padding: 28px 18px;
-    border-right: 1px solid #e8eee9;
-    position: fixed;
-    inset: 0 auto 0 0;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 10px 35px;
-}
-
-.logo {
-    background: var(--green);
-    color: white;
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    font-size: 22px;
-}
-
-.brand h2 {
-    font-size: 19px;
-}
-
-.brand small {
-    color: var(--muted);    font-size: 11px;
-}
-
-.nav-title {
-    font-size: 10px;
-    color: var(--muted);
-    padding: 12px;
-    letter-spacing: 1.3px;
-}
-
-.nav-item {
-    display: block;
-    text-decoration: none;
-    padding: 13px;
-    border-radius: 10px;
-    color: #64736a;
-    margin: 5px 0;
-    font-size: 14px;
-}
-
-.nav-item.active,
-.nav-item:hover {
-    background: var(--pale);
-    color: var(--green);
-    font-weight: 600;
-}
-
-.main {
-    margin-left: 245px;
-    padding: 35px;
-    width: calc(100% - 245px);
-    max-width: 1500px;
-}
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 32px;
-    gap: 15px;
-}
-
-.topbar h1 {
-    font-size: 27px;
-}
-
-.topbar p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 7px;
-}
-
-.status {
-    background: var(--pale);
-    color: var(--green);
-    border-radius: 30px;
-    padding: 9px 15px;
-    font-size: 12px;
-}
-
-.cards {
-    display: grid;    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 25px;
-}
-
-.card {
-    background: white;
-    border-radius: 17px;
-    padding: 23px;
-    border: 1px solid #eaf0eb;
-}
-
-.card-label {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.card-value {
-    font-size: 24px;
-    font-weight: 700;
-    margin-top: 13px;
-}
-
-.card-desc {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 6px;
-}
-
-.panel {
-    background: white;
-    border: 1px solid #eaf0eb;
-    border-radius: 18px;
-    padding: 26px;
-    margin-bottom: 22px;
-}
-
-.panel h2 {
-    font-size: 19px;
-    margin-bottom: 8px;
-}
-
-.panel-desc {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 24px;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-.field {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.field label {
-    font-size: 13px;
-    font-weight: 600;
-}
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #e0e8e1;
-    border-radius: 10px;
-    background: white;
-    color: var(--text);
-    font-size: 14px;
-    outline: none;
-}
-
-input:focus, select:focus {
-    border-color: var(--green);
-}
-
-.hint {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.submit {
-    width: 100%;
-    background: var(--green);
-    color: white;
-    border: 0;
-    padding: 15px;
-    border-radius: 11px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 25px;
-}
-
-.submit:hover {
-    background: var(--dark);
-}
-
-.submit:disabled {
-    opacity: .6;
-    cursor: wait;
-}
-
-.result {
-    display: none;
-}
-
-.result-box {
-    background: var(--pale);
-    padding: 25px;
-    border-radius: 15px;
-    margin-top: 20px;
-}
-
-.result-number {
-    color: var(--green);
-    font-size: 43px;
-    font-weight: 750;
-    margin-top: 12px;
-}
-
-.result-unit {
-    font-size: 14px;
-    color: var(--muted);
-}
-
-.factor {
-    margin-top: 21px;
-}
-
-.factor-head {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 13px;
-    margin-bottom: 9px;
-}
-
-.bar-track {
-    height: 9px;
-    background: #edf1ed;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.bar {
-    height: 100%;
-    border-radius: 20px;
-}
-
-.positive {
-    background: #239d64;
-}
-
-.negative {
-    background: #df805e;
-}
-
-.explanation {
-    margin-top: 22px;
-    padding: 17px;
-    background: #f6f8f6;
-    border-radius: 12px;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.error {
-    display: none;
-    padding: 13px;
-    color: #a33c30;
-    background: #fff0ed;
-    border-radius: 10px;
-    margin-top: 15px;
-    font-size: 13px;
-}
-
-footer {
-    padding: 20px 0;
-    text-align: center;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-@media(max-width: 900px) {
-    .sidebar {
-        width: 70px;
-        padding: 20px 8px;
-    }
-
-    .brand {
-        padding: 0 7px 30px;
-    }
-
-    .brand-text, .nav-title, .nav-label {
-        display: none;
-    }
-
-    .nav-item {
-        text-align: center;
-        font-size: 19px;
-    }
-
-    .main {
-        margin-left: 70px;
-        width: calc(100% - 70px);
-        padding: 22px;
-    }
-}
-
-@media(max-width: 600px) {
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .main {
-        padding: 17px;
-    }
-
-    .topbar h1 {
-        font-size: 22px;
-    }
-
-    .status {
-        display: none;
-    }
-}
+:root{--green:#16834c;--dark:#173d2c;--pale:#eaf5ed;--bg:#f5f8f5;--text:#24352b;--muted:#839087;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,"Segoe UI",sans-serif}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text)}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#fff;padding:28px 18px;border-right:1px solid #e8eee9;position:fixed;inset:0 auto 0 0}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 35px}
+.logo{background:var(--green);color:white;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:22px}
+.brand h2{font-size:19px}.brand small{color:var(--muted);font-size:11px}
+.nav-title{font-size:10px;color:var(--muted);padding:12px;letter-spacing:1.3px}
+.nav-item{display:block;text-decoration:none;padding:13px;border-radius:10px;color:#64736a;margin:5px 0;font-size:14px}
+.nav-item.active,.nav-item:hover{background:var(--pale);color:var(--green);font-weight:600}
+.main{margin-left:245px;padding:35px;width:calc(100% - 245px);max-width:1500px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+.topbar h1{font-size:27px}.topbar p{color:var(--muted);font-size:13px;margin-top:7px}
+.status{background:var(--pale);color:var(--green);border-radius:30px;padding:9px 15px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+.card,.panel{background:white;border:1px solid #eaf0eb;border-radius:17px;padding:23px}
+.card-label{font-size:12px;color:var(--muted)}.card-value{font-size:23px;font-weight:700;margin-top:12px}.card-desc{font-size:11px;color:var(--muted);margin-top:6px}
+.panel{margin-bottom:22px;padding:26px}.panel h2{font-size:19px;margin-bottom:8px}.panel-desc{color:var(--muted);font-size:13px;margin-bottom:23px;line-height:1.6}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.field{display:flex;flex-direction:column;gap:9px}.field label{font-size:13px;font-weight:600}
+input,select{width:100%;padding:13px;border:1px solid #e0e8e1;border-radius:10px;background:white;color:var(--text);font-size:14px;outline:none}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #16834c18}
+.hint{color:var(--muted);font-size:11px;line-height:1.5}
+.submit{width:100%;background:var(--green);color:white;border:0;padding:15px;border-radius:11px;font-size:14px;font-weight:600;cursor:pointer;margin-top:25px}
+.submit:hover{background:var(--dark)}.submit:disabled{opacity:.6;cursor:wait}
+.error{display:none;padding:13px;color:#a33c30;background:#fff0ed;border-radius:10px;margin-top:15px;font-size:13px;line-height:1.5}
+.result{display:none}.result-box{background:var(--pale);padding:25px;border-radius:15px;margin-top:18px}
+.result-number{color:var(--green);font-size:43px;font-weight:750;margin-top:10px}.result-unit{font-size:14px;color:var(--muted)}
+.base{font-size:12px;color:#52665a;margin-top:10px}
+.factor{margin-top:21px}.factor-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:9px}
+.factor-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.bar-track{height:9px;background:#edf1ed;border-radius:20px;overflow:hidden}.bar{height:100%;border-radius:20px}
+.positive{background:#239d64}.negative{background:#df805e}.neutral{background:#9aa69d}
+.explanation{margin-top:22px;padding:17px;background:#f6f8f6;border-radius:12px;font-size:13px;line-height:1.8}
+footer{padding:20px 0;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:900px){.sidebar{width:70px;padding:20px 8px}.brand{padding:0 7px 30px}.brand-text,.nav-title,.nav-label{display:none}.nav-item{text-align:center;font-size:19px}.main{margin-left:70px;width:calc(100% - 70px);padding:22px}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.main{padding:17px}.topbar h1{font-size:22px}.status{display:none}.panel{padding:19px}}
 </style>
 </head>
-
 <body>
 <div class="layout">
-
 <aside class="sidebar">
-    <div class="brand">
-        <div class="logo">🌾</div>
-        <div class="brand-text">
-            <h2>RiceYield</h2>
-            <small>Smart Agriculture</small>
-        </div>
-    </div>
-
-    <div class="nav-title">MENU UTAMA</div>
-    <a href="#dashboard" class="nav-item active">▦ <span class="nav-label">Dashboard</span></a>
-    <a href="#prediction" class="nav-item">🌱 <span class="nav-label">Prediksi</span></a>
-    <a href="#result" class="nav-item">◈ <span class="nav-label">Hasil & Analisis</span></a>
-    <a href="#about" class="nav-item">ⓘ <span class="nav-label">Tentang Sistem</span></a>
+  <div class="brand"><div class="logo">🌾</div><div class="brand-text"><h2>RiceYield</h2><small>Smart Agriculture</small></div></div>
+  <div class="nav-title">MENU UTAMA</div>
+  <a href="#dashboard" class="nav-item active">▦ <span class="nav-label">Dashboard</span></a>
+  <a href="#prediction" class="nav-item">🌱 <span class="nav-label">Prediksi</span></a>
+  <a href="#result" class="nav-item">◈ <span class="nav-label">Hasil & Analisis</span></a>
+  <a href="#about" class="nav-item">ⓘ <span class="nav-label">Tentang Sistem</span></a>
 </aside>
-
-
 <main class="main">
+  <header class="topbar" id="dashboard">
+    <div><h1>Selamat Datang di RiceYield 🌾</h1><p>Sistem estimasi produktivitas padi berdasarkan karakteristik pertanian.</p></div>
+    <div class="status" id="apiStatus">Memeriksa sistem...</div>
+  </header>
 
-<section id="dashboard">
-    <div class="topbar">
-        <div>
-            <h1>Selamat Datang 👋</h1>
-            <p>Informasi prediksi produktivitas tanaman padi.</p>
-        </div>
-        <div class="status">● Sistem Prediksi</div>
-    </div>
+  <section class="cards">
+    <div class="card"><div class="card-label">Komoditas</div><div class="card-value">Padi</div><div class="card-desc">Fokus estimasi produktivitas tanaman padi</div></div>
+    <div class="card"><div class="card-label">Output Prediksi</div><div class="card-value">Ton/Ha</div><div class="card-desc">Estimasi produktivitas per hektare</div></div>
+    <div class="card"><div class="card-label">Analisis</div><div class="card-value">SHAP</div><div class="card-desc">Kontribusi setiap atribut pada hasil prediksi</div></div>
+  </section>
 
-    <div class="cards">
-        <div class="card">
-            <div class="card-label">Variabel Pengamatan</div>
-            <div class="card-value">07</div>
-            <div class="card-desc">Karakteristik pertanian</div>
-        </div>
-        <div class="card">
-            <div class="card-label">Komoditas</div>
-            <div class="card-value">Padi</div>
-            <div class="card-desc">Fokus prediksi produktivitas</div>
-        </div>
-        <div class="card">
-            <div class="card-label">Satuan Hasil</div>
-            <div class="card-value">Ton/Ha</div>
-            <div class="card-desc">Produktivitas per hektare</div>
-        </div>
-    </div>
-</section>
-
-<section id="prediction" class="panel">
+  <section class="panel" id="prediction">
     <h2>Prediksi Produktivitas Padi</h2>
-    <p class="panel-desc">
-        Masukkan karakteristik pertanian untuk memperoleh estimasi produktivitas.
-    </p>
-
+    <p class="panel-desc">Masukkan karakteristik pertanian untuk memperoleh estimasi produktivitas. Gunakan satuan curah hujan dalam milimeter (mm) dan suhu dalam derajat Celsius (°C).</p>
     <form id="predictionForm">
-        <div class="form-grid">
-
-            <div class="field">
-                <label>Jenis Tanah</label>
-                <select name="Soil_Type" required>
-                    <option value="">Pilih jenis tanah</option>
-                    <option>Clay</option>
-                    <option>Sandy</option>
-                    <option>Loam</option>
-                    <option>Silt</option>
-                    <option>Peaty</option>
-                    <option>Chalky</option>
-                </select>
-            </div>
-
-            <div class="field">
-                <label>Curah Hujan (mm)</label>
-                <input type="number" name="Rainfall_mm" step="any" required>
-            </div>
-
-            <div class="field">
-                <label>Suhu Rata-rata (°C)</label>
-                <input type="number" name="Temperature_Celsius" step="any" required>
-            </div>
-
-            <div class="field">
-                <label>Penggunaan Pupuk</label>
-                <select name="Fertilizer_Used" required>
-                    <option value="">Pilih</option>
-                    <option value="true">Ya</option>
-                    <option value="false">Tidak</option>
-                </select>
-            </div>
-
-            <div class="field">
-                <label>Penggunaan Irigasi</label>
-                <select name="Irrigation_Used" required>
-                    <option value="">Pilih</option>
-                    <option value="true">Ya</option>
-                    <option value="false">Tidak</option>
-                </select>
-            </div>
-
-            <div class="field">
-                <label>Kondisi Cuaca</label>
-                <select name="Weather_Condition" required>
-                    <option value="">Pilih kondisi cuaca</option>
-                    <option>Sunny</option>
-                    <option>Rainy</option>
-                    <option>Cloudy</option>
-                </select>
-            </div>
-
-            <div class="field">
-                <label>Hari hingga Panen</label>
-                <input type="number" name="Days_to_Harvest" min="1" step="1" required>
-            </div>
-
+      <div class="form-grid">
+        <div class="field"><label for="soil">Jenis Tanah</label>
+          <select id="soil" required><option value="Clay">Clay</option><option value="Sandy" selected>Sandy</option><option value="Loam">Loam</option><option value="Silt">Silt</option><option value="Peaty">Peaty</option><option value="Chalky">Chalky</option></select>
+          <span class="hint">Pilih kategori tanah yang tersedia pada model.</span>
         </div>
-
-        <button type="submit" class="submit" id="submitButton">
-            Hitung Estimasi Produktivitas →
-        </button>
-
-        <div class="error" id="errorMessage"></div>
+        <div class="field"><label for="rainfall">Curah Hujan (mm)</label>
+          <input id="rainfall" type="number" min="0" step="any" placeholder="Contoh: 247.7" required>
+          <span class="hint">Masukkan angka dalam mm, boleh menggunakan desimal. Contoh: 247.7 mm.</span>
+        </div>
+        <div class="field"><label for="temperature">Suhu Rata-rata (°C)</label>
+          <input id="temperature" type="number" step="any" placeholder="Contoh: 27.2" required>
+          <span class="hint">Masukkan suhu dalam °C, bukan angka tanpa satuan. Contoh: 27.2 °C.</span>
+        </div>
+        <div class="field"><label for="fertilizer">Penggunaan Pupuk</label>
+          <select id="fertilizer" required><option value="true">Ya</option><option value="false">Tidak</option></select>
+        </div>
+        <div class="field"><label for="irrigation">Penggunaan Irigasi</label>
+          <select id="irrigation" required><option value="true">Ya</option><option value="false">Tidak</option></select>
+        </div>
+        <div class="field"><label for="weather">Kondisi Cuaca</label>
+          <select id="weather" required><option value="Sunny">Sunny</option><option value="Rainy">Rainy</option><option value="Cloudy">Cloudy</option></select>
+        </div>
+        <div class="field"><label for="days">Hari hingga Panen (hari)</label>
+          <input id="days" type="number" min="1" step="1" placeholder="Contoh: 120" required>
+          <span class="hint">Perkiraan jumlah hari dari tanam hingga panen.</span>
+        </div>
+      </div>
+      <button class="submit" id="submitButton" type="submit">Hitung Estimasi Produktivitas →</button>
+      <div class="error" id="errorBox" role="alert"></div>
     </form>
-</section>
+  </section>
 
-<section id="result" class="panel result">
-    <h2>Hasil Estimasi Produktivitas</h2>
-    <p class="panel-desc">
-        Hasil estimasi berdasarkan karakteristik yang dimasukkan.
-    </p>
-
+  <section class="panel result" id="result">
+    <h2>Hasil Prediksi & Analisis SHAP</h2>
+    <p class="panel-desc">Estimasi produktivitas dan kontribusi atribut untuk kombinasi input yang dimasukkan.</p>
     <div class="result-box">
-        <div class="card-label">Estimasi Produktivitas Padi</div>
-        <span class="result-number" id="predictionValue">-</span>
-        <span class="result-unit">ton/ha</span>
+      <div class="card-label">Estimasi Produktivitas Padi</div>
+      <div><span class="result-number" id="predictionValue">—</span> <span class="result-unit">ton/ha</span></div>
+      <div class="base">Nilai dasar model (base value): <strong id="baseValue">—</strong> ton/ha</div>
     </div>
-
-    <div style="margin-top:30px">
-        <h2>Faktor yang Memengaruhi Prediksi</h2>
-        <p class="panel-desc">
-            Kontribusi setiap karakteristik terhadap hasil estimasi.
-        </p>
-        <div id="shapChart"></div>
+    <div style="margin-top:25px">
+      <h3 style="font-size:15px">Kontribusi setiap atribut</h3>
+      <p class="hint" style="margin-top:7px">Kontribusi positif meningkatkan estimasi relatif terhadap nilai dasar model; kontribusi negatif menurunkannya. Urutan di bawah berdasarkan besar kontribusi absolut.</p>
+      <div id="shapList"></div>
     </div>
+    <div class="explanation" id="explanationText"></div>
+  </section>
 
-    <div class="explanation" id="explanation"></div>
-</section>
-
-<section id="about" class="panel">
+  <section class="panel" id="about">
     <h2>Tentang RiceYield</h2>
-    <p class="panel-desc" style="line-height:1.9">
-        RiceYield merupakan sistem informasi prediktif untuk
-        mengestimasi produktivitas tanaman padi berdasarkan
-        karakteristik tanah, lingkungan, dan pengelolaan pertanian.
-        Sistem menyediakan penjelasan kontribusi setiap atribut
-        terhadap hasil estimasi.
-    </p>
-</section>
-
-<footer>
-    RiceYield — Sistem Informasi Prediktif Produktivitas Padi
-</footer>
-
+    <p class="panel-desc" style="margin-bottom:0">RiceYield merupakan sistem informasi prediksi produktivitas padi. Sistem menerima karakteristik pertanian sebagai masukan, menghasilkan estimasi produktivitas dalam ton per hektare, serta menyajikan penjelasan kontribusi atribut menggunakan SHAP.</p>
+  </section>
+  <footer>RiceYield · Sistem Prediksi Produktivitas Padi</footer>
 </main>
 </div>
-
 <script>
-const API_URL = "https://GANTI-DENGAN-URL-BACKEND";
-
-const featureNames = {
-    Soil_Type: "Jenis tanah",
-    Rainfall_mm: "Curah hujan",
-    Temperature_Celsius: "Suhu rata-rata",
-    Fertilizer_Used: "Penggunaan pupuk",
-    Irrigation_Used: "Penggunaan irigasi",
-    Weather_Condition: "Kondisi cuaca",
-    Days_to_Harvest: "Hari hingga panen"
-};
-
 const form = document.getElementById("predictionForm");
+const button = document.getElementById("submitButton");
+const errorBox = document.getElementById("errorBox");
+const resultSection = document.getElementById("result");
 
-form.addEventListener("submit", async function(event) {
-    event.preventDefault();
+function asNumber(id) {
+  const value = document.getElementById(id).value.trim();
+  if (value === "") throw new Error("Lengkapi seluruh kolom input terlebih dahulu.");
+  const number = Number(value);
+  if (!Number.isFinite(number)) throw new Error("Input angka tidak valid.");
+  return number;
+}
 
-    const button = document.getElementById("submitButton");
-    const error = document.getElementById("errorMessage");
+async function checkHealth() {
+  const badge = document.getElementById("apiStatus");
+  try {
+    const response = await fetch("/health");
+    if (!response.ok) throw new Error("API tidak merespons");
+    const data = await response.json();
+    badge.textContent = data.model_loaded ? "● Sistem siap digunakan" : "● Model belum tersedia";
+  } catch (_) {
+    badge.textContent = "● Sistem belum terhubung";
+  }
+}
+checkHealth();
 
-    button.disabled = true;
-    button.textContent = "Sedang menghitung...";
-    error.style.display = "none";
-
-    const payload = Object.fromEntries(
-        new FormData(form).entries()
-    );
-
-    payload.Rainfall_mm = Number(payload.Rainfall_mm);
-    payload.Temperature_Celsius = Number(payload.Temperature_Celsius);
-    payload.Days_to_Harvest = Number(payload.Days_to_Harvest);
-
-    payload.Fertilizer_Used =
-        payload.Fertilizer_Used === "true";
-
-    payload.Irrigation_Used =
-        payload.Irrigation_Used === "true";
-
-    try {
-        const response = await fetch(
-            `${API_URL}/predict`,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(payload)
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.detail || "Prediksi gagal.");
-        }
-
-        document.getElementById("predictionValue").textContent =
-            Number(data.prediction).toFixed(2);
-
-        renderSHAP(data.shap);
-
-        const result = document.getElementById("result");
-        result.style.display = "block";
-        result.scrollIntoView({ behavior: "smooth" });
-
-    } catch (err) {
-        error.textContent = err.message;
-        error.style.display = "block";
-    } finally {
-        button.disabled = false;
-        button.textContent = "Hitung Estimasi Produktivitas →";
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  errorBox.style.display = "none";
+  button.disabled = true;
+  button.textContent = "Memproses prediksi...";
+  try {
+    const payload = {
+      Soil_Type: document.getElementById("soil").value,
+      Rainfall_mm: asNumber("rainfall"),
+      Temperature_Celsius: asNumber("temperature"),
+      Fertilizer_Used: document.getElementById("fertilizer").value === "true",
+      Irrigation_Used: document.getElementById("irrigation").value === "true",
+      Weather_Condition: document.getElementById("weather").value,
+      Days_to_Harvest: asNumber("days")
+    };
+    if (!Number.isInteger(payload.Days_to_Harvest) || payload.Days_to_Harvest <= 0) {
+      throw new Error("Hari hingga panen harus berupa bilangan bulat lebih dari 0.");
     }
+    if (payload.Rainfall_mm < 0) throw new Error("Curah hujan tidak boleh negatif.");
+
+    const response = await fetch("/predict", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      const detail = typeof data.detail === "string" ? data.detail : "Permintaan prediksi gagal.";
+      throw new Error(detail);
+    }
+    showResult(data);
+  } catch (error) {
+    errorBox.textContent = error.message || "Terjadi kesalahan saat menghubungi sistem.";
+    errorBox.style.display = "block";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Hitung Estimasi Produktivitas →";
+  }
 });
 
-function renderSHAP(values) {
-    const chart = document.getElementById("shapChart");
-    const explanation = document.getElementById("explanation");
+function showResult(data) {
+  document.getElementById("predictionValue").textContent = Number(data.prediction).toFixed(4).replace(".", ",");
+  document.getElementById("baseValue").textContent = Number(data.base_value).toFixed(4).replace(".", ",");
+  const list = document.getElementById("shapList");
+  list.innerHTML = "";
+  const maxAbs = Math.max(...data.shap.map(item => Math.abs(item.contribution)), 0.000001);
 
-    chart.innerHTML = "";
+  data.shap.forEach(item => {
+    const contribution = Number(item.contribution);
+    const width = Math.max(1, Math.abs(contribution) / maxAbs * 100);
+    const sign = contribution > 0 ? "+" : "";
+    const directionText = contribution > 0 ? "Menaikkan estimasi" : contribution < 0 ? "Menurunkan estimasi" : "Netral";
+    const row = document.createElement("div");
+    row.className = "factor";
+    const head = document.createElement("div");
+    head.className = "factor-head";
+    const left = document.createElement("strong");
+    left.textContent = item.feature;
+    const right = document.createElement("span");
+    right.textContent = `${sign}${contribution.toFixed(4)} ton/ha`;
+    head.append(left, right);
+    const track = document.createElement("div");
+    track.className = "bar-track";
+    const bar = document.createElement("div");
+    bar.className = `bar ${item.direction}`;
+    bar.style.width = `${width}%`;
+    track.appendChild(bar);
+    const sub = document.createElement("div");
+    sub.className = "factor-sub";
+    sub.textContent = `Nilai input: ${String(item.input_value)} · ${directionText}`;
+    row.append(head, track, sub);
+    list.appendChild(row);
+  });
 
-    const sorted = [...values].sort(
-        (a, b) => Math.abs(b.contribution) -
-                  Math.abs(a.contribution)
-    );
-
-    const maxValue = Math.max(
-        ...sorted.map(x => Math.abs(x.contribution)),
-        0.000001
-    );
-
-    sorted.forEach(item => {
-        const positive = item.contribution >= 0;
-        const width = Math.abs(item.contribution) / maxValue * 100;
-
-        const row = document.createElement("div");
-        row.className = "factor";
-
-        const head = document.createElement("div");
-        head.className = "factor-head";
-
-        const name = document.createElement("span");
-        name.textContent =
-            featureNames[item.feature] || item.feature;
-
-        const value = document.createElement("strong");
-        value.textContent =
-            `${positive ? "+" : ""}${item.contribution.toFixed(4)}`;
-
-        value.style.color = positive ? "#16834c" : "#cf694f";
-
-        head.append(name, value);
-
-        const track = document.createElement("div");
-        track.className = "bar-track";
-
-        const bar = document.createElement("div");
-        bar.className = `bar ${positive ? "positive" : "negative"}`;
-        bar.style.width = `${width}%`;
-
-        track.appendChild(bar);
-        row.append(head, track);
-        chart.appendChild(row);
-    });
-
-    if (sorted.length > 0) {
-        const strongest = sorted[0];
-        const direction = strongest.contribution >= 0
-            ? "menaikkan"
-            : "menurunkan";
-
-        explanation.textContent =
-            `Faktor dengan kontribusi terbesar adalah ${
-                featureNames[strongest.feature] || strongest.feature
-            }. Pada input ini, kontribusinya ${
-                direction
-            } prediksi sebesar ${
-                Math.abs(strongest.contribution).toFixed(4)
-            } ton/ha relatif terhadap nilai dasar model. ` +
-            `Kontribusi SHAP menjelaskan perilaku model, bukan hubungan sebab-akibat.`;
-    }
+  document.getElementById("explanationText").textContent =
+    data.explanation + " Nilai prediksi merupakan hasil gabungan nilai dasar model dan kontribusi seluruh atribut.";
+  resultSection.style.display = "block";
+  resultSection.scrollIntoView({behavior:"smooth", block:"start"});
 }
 </script>
-
 </body>
 </html>
-
