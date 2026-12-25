@@ -1,6 +1,0 @@
-fastapi
-uvicorn
-catboost
-pandas
-numpy
-pydantic
