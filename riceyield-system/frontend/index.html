@@ -383,4 +383,297 @@ footer {
     <a href="#about" class="nav-item">ⓘ <span class="nav-label">Tentang Sistem</span></a>
 </aside>
 
-<main class=
+
+<main class="main">
+
+<section id="dashboard">
+    <div class="topbar">
+        <div>
+            <h1>Selamat Datang 👋</h1>
+            <p>Informasi prediksi produktivitas tanaman padi.</p>
+        </div>
+        <div class="status">● Sistem Prediksi</div>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-label">Variabel Pengamatan</div>
+            <div class="card-value">07</div>
+            <div class="card-desc">Karakteristik pertanian</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Komoditas</div>
+            <div class="card-value">Padi</div>
+            <div class="card-desc">Fokus prediksi produktivitas</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Satuan Hasil</div>
+            <div class="card-value">Ton/Ha</div>
+            <div class="card-desc">Produktivitas per hektare</div>
+        </div>
+    </div>
+</section>
+
+<section id="prediction" class="panel">
+    <h2>Prediksi Produktivitas Padi</h2>
+    <p class="panel-desc">
+        Masukkan karakteristik pertanian untuk memperoleh estimasi produktivitas.
+    </p>
+
+    <form id="predictionForm">
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Jenis Tanah</label>
+                <select name="Soil_Type" required>
+                    <option value="">Pilih jenis tanah</option>
+                    <option>Clay</option>
+                    <option>Sandy</option>
+                    <option>Loam</option>
+                    <option>Silt</option>
+                    <option>Peaty</option>
+                    <option>Chalky</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Curah Hujan (mm)</label>
+                <input type="number" name="Rainfall_mm" step="any" required>
+            </div>
+
+            <div class="field">
+                <label>Suhu Rata-rata (°C)</label>
+                <input type="number" name="Temperature_Celsius" step="any" required>
+            </div>
+
+            <div class="field">
+                <label>Penggunaan Pupuk</label>
+                <select name="Fertilizer_Used" required>
+                    <option value="">Pilih</option>
+                    <option value="true">Ya</option>
+                    <option value="false">Tidak</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Penggunaan Irigasi</label>
+                <select name="Irrigation_Used" required>
+                    <option value="">Pilih</option>
+                    <option value="true">Ya</option>
+                    <option value="false">Tidak</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Kondisi Cuaca</label>
+                <select name="Weather_Condition" required>
+                    <option value="">Pilih kondisi cuaca</option>
+                    <option>Sunny</option>
+                    <option>Rainy</option>
+                    <option>Cloudy</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Hari hingga Panen</label>
+                <input type="number" name="Days_to_Harvest" min="1" step="1" required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit" id="submitButton">
+            Hitung Estimasi Produktivitas →
+        </button>
+
+        <div class="error" id="errorMessage"></div>
+    </form>
+</section>
+
+<section id="result" class="panel result">
+    <h2>Hasil Estimasi Produktivitas</h2>
+    <p class="panel-desc">
+        Hasil estimasi berdasarkan karakteristik yang dimasukkan.
+    </p>
+
+    <div class="result-box">
+        <div class="card-label">Estimasi Produktivitas Padi</div>
+        <span class="result-number" id="predictionValue">-</span>
+        <span class="result-unit">ton/ha</span>
+    </div>
+
+    <div style="margin-top:30px">
+        <h2>Faktor yang Memengaruhi Prediksi</h2>
+        <p class="panel-desc">
+            Kontribusi setiap karakteristik terhadap hasil estimasi.
+        </p>
+        <div id="shapChart"></div>
+    </div>
+
+    <div class="explanation" id="explanation"></div>
+</section>
+
+<section id="about" class="panel">
+    <h2>Tentang RiceYield</h2>
+    <p class="panel-desc" style="line-height:1.9">
+        RiceYield merupakan sistem informasi prediktif untuk
+        mengestimasi produktivitas tanaman padi berdasarkan
+        karakteristik tanah, lingkungan, dan pengelolaan pertanian.
+        Sistem menyediakan penjelasan kontribusi setiap atribut
+        terhadap hasil estimasi.
+    </p>
+</section>
+
+<footer>
+    RiceYield — Sistem Informasi Prediktif Produktivitas Padi
+</footer>
+
+</main>
+</div>
+
+<script>
+const API_URL = "https://GANTI-DENGAN-URL-BACKEND";
+
+const featureNames = {
+    Soil_Type: "Jenis tanah",
+    Rainfall_mm: "Curah hujan",
+    Temperature_Celsius: "Suhu rata-rata",
+    Fertilizer_Used: "Penggunaan pupuk",
+    Irrigation_Used: "Penggunaan irigasi",
+    Weather_Condition: "Kondisi cuaca",
+    Days_to_Harvest: "Hari hingga panen"
+};
+
+const form = document.getElementById("predictionForm");
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const button = document.getElementById("submitButton");
+    const error = document.getElementById("errorMessage");
+
+    button.disabled = true;
+    button.textContent = "Sedang menghitung...";
+    error.style.display = "none";
+
+    const payload = Object.fromEntries(
+        new FormData(form).entries()
+    );
+
+    payload.Rainfall_mm = Number(payload.Rainfall_mm);
+    payload.Temperature_Celsius = Number(payload.Temperature_Celsius);
+    payload.Days_to_Harvest = Number(payload.Days_to_Harvest);
+
+    payload.Fertilizer_Used =
+        payload.Fertilizer_Used === "true";
+
+    payload.Irrigation_Used =
+        payload.Irrigation_Used === "true";
+
+    try {
+        const response = await fetch(
+            `${API_URL}/predict`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Prediksi gagal.");
+        }
+
+        document.getElementById("predictionValue").textContent =
+            Number(data.prediction).toFixed(2);
+
+        renderSHAP(data.shap);
+
+        const result = document.getElementById("result");
+        result.style.display = "block";
+        result.scrollIntoView({ behavior: "smooth" });
+
+    } catch (err) {
+        error.textContent = err.message;
+        error.style.display = "block";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Hitung Estimasi Produktivitas →";
+    }
+});
+
+function renderSHAP(values) {
+    const chart = document.getElementById("shapChart");
+    const explanation = document.getElementById("explanation");
+
+    chart.innerHTML = "";
+
+    const sorted = [...values].sort(
+        (a, b) => Math.abs(b.contribution) -
+                  Math.abs(a.contribution)
+    );
+
+    const maxValue = Math.max(
+        ...sorted.map(x => Math.abs(x.contribution)),
+        0.000001
+    );
+
+    sorted.forEach(item => {
+        const positive = item.contribution >= 0;
+        const width = Math.abs(item.contribution) / maxValue * 100;
+
+        const row = document.createElement("div");
+        row.className = "factor";
+
+        const head = document.createElement("div");
+        head.className = "factor-head";
+
+        const name = document.createElement("span");
+        name.textContent =
+            featureNames[item.feature] || item.feature;
+
+        const value = document.createElement("strong");
+        value.textContent =
+            `${positive ? "+" : ""}${item.contribution.toFixed(4)}`;
+
+        value.style.color = positive ? "#16834c" : "#cf694f";
+
+        head.append(name, value);
+
+        const track = document.createElement("div");
+        track.className = "bar-track";
+
+        const bar = document.createElement("div");
+        bar.className = `bar ${positive ? "positive" : "negative"}`;
+        bar.style.width = `${width}%`;
+
+        track.appendChild(bar);
+        row.append(head, track);
+        chart.appendChild(row);
+    });
+
+    if (sorted.length > 0) {
+        const strongest = sorted[0];
+        const direction = strongest.contribution >= 0
+            ? "menaikkan"
+            : "menurunkan";
+
+        explanation.textContent =
+            `Faktor dengan kontribusi terbesar adalah ${
+                featureNames[strongest.feature] || strongest.feature
+            }. Pada input ini, kontribusinya ${
+                direction
+            } prediksi sebesar ${
+                Math.abs(strongest.contribution).toFixed(4)
+            } ton/ha relatif terhadap nilai dasar model. ` +
+            `Kontribusi SHAP menjelaskan perilaku model, bukan hubungan sebab-akibat.`;
+    }
+}
+</script>
+
+</body>
+</html>
+
